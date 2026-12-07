@@ -1,0 +1,32 @@
+1. Data model
+
+Add ApplicationUser : IdentityUser with FirstName and LastName.
+Make AppDbContext inherit IdentityDbContext<ApplicationUser>.
+Add a required OwnerId (FK to ApplicationUser) on Project, and a required UserId FK on Pledge.
+Create an EF migration. Existing rows will need a backfill or a default owner.
+
+2. Identity configuration (Program.cs)
+
+AddIdentity with RequireUniqueEmail = true, a password policy (length, digit, upper/lower), and lockout after 5 failed attempts.
+Cookie auth: HttpOnly, Secure, SameSite, a sliding expiration, and LoginPath set to /Account/Login.
+Call UseAuthentication() before UseAuthorization().
+
+3. AccountController and views
+
+RegisterViewModel: name, email, password and confirm password, with DataAnnotations validation on both client and server.
+Register POST: check for an existing email first and show a friendly "email already in use" error, then CreateAsync, then sign the student in.
+Login POST: PasswordSignInAsync, with one generic "Invalid email or password" message for every failure and a separate lockout message.
+Logout POST only, with an antiforgery token. It signs out and redirects home.
+Add _LoginPartial to the navbar (log in and register, or the user's name and log out).
+
+4. Linking data to accounts
+
+Add [Authorize] to the Projects and Pledges controllers.
+On create, set OwnerId/UserId from User on the server and never take it from form input.
+Add "My projects" and "My pledges" pages filtered by the current user ID.
+On edit and delete, check ownership and return 403 or 404 when it fails.
+
+5. Security extras
+
+Use [ValidateAntiForgeryToken] everywhere, make returnUrl local-only, and force HTTPS.
+Keep the unique index on NormalizedEmail as a safety net in the database.
