@@ -1,0 +1,18 @@
+Context: ASP.NET Core MVC, EF Core, SQL Server.
+Task: implement this user story: As a student, I want to be able to create an account, register, and securely log in to the platform so that my projects, pledges, and personal information are associated with my account. This allows me to manage my projects, track my pledges, and access my information whenever I return to the platform.
+It is done when: Students can register by providing the required information (e.g., name, email, and password).
+
+The system validates the registration information.
+
+Students can log in using their registered email and password.
+
+The system displays an appropriate error message when invalid credentials are entered.
+
+Students can log out securely.
+
+Each student's projects and pledges are linked to their individual account.
+
+Students can access their existing projects and pledges after logging in.
+
+The system prevents duplicate accounts using the same email address.
+First give me a plan.
