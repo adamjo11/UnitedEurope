@@ -1,4 +1,4 @@
-# SkillPledge
+# SkillPledge – team UnitedEurope
 
 **SkillPledge is a crowdfunding platform where students back each other's projects with their knowledge and time instead of money.**
 
