@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Help & support";
+    var supportEmail = "support@skillpledge.test";
+    var bugMail = $"mailto:{supportEmail}?subject={Uri.EscapeDataString("Problem on SkillPledge")}&body={Uri.EscapeDataString("What did you do?\n\nWhat did you expect?\n\nWhat happened instead?\n")}";
+
+    // Frequently asked questions: (question, answer)
+    var faq = new (string Question, string Answer)[]
+    {
+        ("What is SkillPledge?",
+         "A crowdfunding platform where students back each other's projects with knowledge and time instead of money. A pledge is one skill plus the hours you offer."),
+        ("How do I post a project?",
+         "Log in, click \"Post a project\", describe your idea, pick a category, the skills you need and a deadline in the future. You can add a picture too."),
+        ("How do I offer my knowledge?",
+         "Open a project and click \"Offer your knowledge\". Choose one of the skills the project needs, the number of hours and add a short message."),
+        ("Why is my pledge \"Pending\"?",
+         "The project owner decides which help fits. Your pledge counts for the progress bar as soon as the owner accepts it."),
+        ("Can I withdraw a pledge?",
+         "Yes – on the project page or on My SkillPledge, click \"Withdraw\" next to your pledge."),
+        ("Why can't I pledge to a project?",
+         "You cannot pledge to your own project, to a project that is not open any more or after its deadline. You can offer each skill to a project only once."),
+        ("Does SkillPledge involve money?",
+         "No. SkillPledge is about knowledge and time – there are no payments on the platform."),
+        ("How do I change my name, university or study field?",
+         "Go to My SkillPledge → Edit profile. Your e-mail and password are under Account settings.")
+    };
+}
+
+<div class="row g-5">
+    <div class="col-lg-7">
+        <h1 class="mb-2">Help &amp; support</h1>
+        <p class="text-muted mb-4">Answers to the most common questions. Still stuck? Contact us – we are happy to help.</p>
+
+        <div class="accordion sp-faq" id="faq">
+            @for (var i = 0; i < faq.Length; i++)
+            {
+                var item = faq[i];
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faq-@i" aria-expanded="@(i == 0 ? "true" : "false")" aria-controls="faq-@i">
+                            @item.Question
+                        </button>
+                    </h2>
+                    <div id="faq-@i" class="accordion-collapse collapse @(i == 0 ? "show" : "")" data-bs-parent="#faq">
+                        <div class="accordion-body">@item.Answer</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="sp-support-card mb-4">
+            <div class="sp-empty-icon" aria-hidden="true">💬</div>
+            <h2 class="h4 mb-2">Contact support</h2>
+            <p class="mb-3">Write to us and we answer within one working day.</p>
+            <a href="mailto:@supportEmail" class="btn btn-primary mb-2">@supportEmail</a>
+        </div>
+
+        <div class="sp-empty text-start">
+            <h3 class="h6 mb-2">Found a bug?</h3>
+            <p class="text-muted small mb-3">Tell us what you did, what you expected and what happened – a screenshot helps.</p>
+            <a href="@bugMail" class="btn btn-outline-primary btn-sm">Report a problem</a>
+        </div>
+    </div>
+</div>

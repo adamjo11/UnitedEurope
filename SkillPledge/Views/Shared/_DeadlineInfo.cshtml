@@ -1,0 +1,25 @@
+@model Project
+
+@* "12 days left" – orange in the last week, red when the deadline has passed *@
+@{
+    var days = Model.DaysLeft();
+    string text;
+    string css;
+    if (days < 0)
+    {
+        text = "Deadline passed";
+        css = "text-danger fw-semibold";
+    }
+    else if (days == 0)
+    {
+        text = "Last day";
+        css = "text-deadline-soon fw-semibold";
+    }
+    else
+    {
+        text = days == 1 ? "1 day left" : $"{days} days left";
+        css = days <= 7 ? "text-deadline-soon fw-semibold" : "text-muted";
+    }
+}
+
+<span class="@css" title="Deadline @Model.Deadline.ToString("d MMM yyyy")">@text</span>

@@ -1,0 +1,8 @@
+@model Project
+
+@* Needed skills as chips; covered skills are green with a check *@
+@foreach (var skill in Model.SkillsNeeded.OrderBy(s => s.Name))
+{
+    var isCovered = Model.IsSkillCovered(skill.Id);
+    <span class="badge rounded-pill border me-1 mb-1 @(isCovered ? "text-bg-success" : "text-bg-light")">@(isCovered ? "✓ " : "")@skill.Name</span>
+}

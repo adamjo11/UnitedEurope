@@ -1,0 +1,19 @@
+@model UserLinkModel
+@inject ProfileLookup Profiles
+
+@* Student name (from the profile, else the e-mail) linking to the profile page *@
+@{
+    var profile = await Profiles.GetAsync(Model.UserId);
+    var name = profile?.DisplayName ?? Model.FallbackName ?? "unknown";
+    var details = string.Join(" · ", new[] { profile?.StudyField, profile?.University, profile?.Country }
+        .Where(s => !string.IsNullOrWhiteSpace(s)));
+}
+
+@if (string.IsNullOrEmpty(Model.UserId))
+{
+    <span>@name</span>
+}
+else
+{
+    <a asp-controller="Profiles" asp-action="Details" asp-route-id="@Model.UserId" class="sp-user-link" title="@details">@name</a>
+}

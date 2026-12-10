@@ -1,0 +1,14 @@
+@model Project
+
+@* "3 of 5 skills covered" – a skill is covered when at least one pledge offers it *@
+@{
+    var needed = Model.SkillsNeeded.Count;
+    var covered = Model.CoveredSkillCount();
+    var percent = needed == 0 ? 0 : covered * 100 / needed;
+    var barClass = needed > 0 && covered == needed ? "bg-success" : "";
+}
+
+<div class="small text-muted mb-1">@covered of @needed skills covered · @Model.TotalHours() hours offered</div>
+<div class="progress" role="progressbar" aria-label="Skills covered" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100" style="height: 8px">
+    <div class="progress-bar @barClass" style="width: @(percent)%"></div>
+</div>

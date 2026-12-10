@@ -1,0 +1,37 @@
+@using System.Security.Claims
+@model Project
+
+@* The main button of a project: edit for the owner, otherwise "Offer your knowledge" (or why not) *@
+@{
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isOwner = userId is not null && userId == Model.OwnerId;
+    var returnUrl = Url.Action("Details", "Projects", new { id = Model.Id });
+}
+
+@if (isOwner)
+{
+    <div class="d-grid gap-2">
+        <a asp-controller="Projects" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-lg">Edit project</a>
+        <a asp-controller="Projects" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Delete</a>
+    </div>
+}
+else if (Model.Status != ProjectStatus.Open)
+{
+    <p class="text-muted small mb-0">This project does not accept pledges any more.</p>
+}
+else if (Model.IsDeadlinePassed())
+{
+    <p class="text-muted small mb-0">The deadline has passed, so this project does not accept pledges any more.</p>
+}
+else if (userId is null)
+{
+    <div class="d-grid">
+        <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl" class="btn btn-primary btn-lg">Log in to back this project</a>
+    </div>
+}
+else
+{
+    <div class="d-grid">
+        <a asp-controller="Pledges" asp-action="Create" asp-route-projectId="@Model.Id" class="btn btn-primary btn-lg">Offer your knowledge</a>
+    </div>
+}

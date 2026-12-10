@@ -1,0 +1,200 @@
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "My SkillPledge";
+    var returnUrl = Url.Action("Index", "Dashboard");
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0">My SkillPledge</h1>
+    <div class="d-flex gap-2">
+        <a asp-controller="Profiles" asp-action="Details" asp-route-id="@Model.UserId" class="btn btn-outline-primary btn-sm">My profile</a>
+        <a asp-controller="Profiles" asp-action="Edit" class="btn btn-outline-secondary btn-sm">Edit profile</a>
+    </div>
+</div>
+
+@if (!Model.HasProfile)
+{
+    <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span><strong>Complete your profile</strong> – tell others your university, study field and country.</span>
+        <a asp-controller="Profiles" asp-action="Edit" class="btn btn-sm btn-outline-primary">Complete profile</a>
+    </div>
+}
+
+@if (Model.PendingOnMyProjects > 0)
+{
+    <div class="alert alert-light border">
+        <strong>@Model.PendingOnMyProjects @(Model.PendingOnMyProjects == 1 ? "pledge is" : "pledges are")</strong> waiting for your answer – open the project to accept or decline.
+    </div>
+}
+
+@* My totals *@
+<div class="row row-cols-2 row-cols-md-4 g-3 mb-5 text-center">
+    <div class="col">
+        <div class="sp-stat">
+            <div class="sp-stat-number">@Model.MyProjects.Count</div>
+            <div class="sp-stat-label">My projects</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="sp-stat">
+            <div class="sp-stat-number">@Model.HoursReceived</div>
+            <div class="sp-stat-label">Accepted hours for my projects</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="sp-stat">
+            <div class="sp-stat-number">@Model.MyPledges.Count</div>
+            <div class="sp-stat-label">My pledges</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="sp-stat">
+            <div class="sp-stat-number">@Model.HoursOffered</div>
+            <div class="sp-stat-label">Hours I offered</div>
+        </div>
+    </div>
+</div>
+
+@* My track record *@
+<div class="mb-5" style="max-width: 760px">
+    <h2 class="h4 mb-3">My track record</h2>
+    <partial name="_TrackBar" model="Model.Track" />
+</div>
+
+@* Recommended for you: projects that need skills I offered before *@
+<h2 class="h4 mb-1">Recommended for you</h2>
+<p class="text-muted small mb-3">Open projects that need skills you have already offered elsewhere.</p>
+
+@if (!Model.MySkillIds.Any())
+{
+    <div class="alert alert-light border mb-5">
+        Offer your knowledge to a project once, and we will recommend more projects that need your skills.
+        <a asp-controller="Projects" asp-action="Index">Browse projects</a>
+    </div>
+}
+else if (!Model.Recommended.Any())
+{
+    <div class="alert alert-light border mb-5">No new matches right now – check again later.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
+        @foreach (var project in Model.Recommended)
+        {
+            var matching = project.SkillsNeeded
+                .Where(s => Model.MySkillIds.Contains(s.Id))
+                .OrderBy(s => s.Name)
+                .Select(s => s.Name);
+            <div class="col">
+                <div class="card h-100 shadow-sm overflow-hidden">
+                    <partial name="_ProjectCover" model="project" />
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="h6 card-title">
+                            <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id" class="stretched-link text-decoration-none">@project.Title</a>
+                        </h3>
+                        <p class="small mb-2">
+                            <span class="text-muted">By</span>
+                            <partial name="_UserLink" model="new UserLinkModel(project.OwnerId, project.Owner?.UserName)" />
+                            <span class="text-muted">·</span>
+                            <partial name="_DeadlineInfo" model="project" />
+                        </p>
+                        <p class="small mb-3">
+                            <span class="badge text-bg-primary">Matches your skills</span>
+                            @string.Join(", ", matching)
+                        </p>
+                        <div class="mt-auto">
+                            <partial name="_SkillsProgress" model="project" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@* My projects with their progress *@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">My projects</h2>
+    <a asp-controller="Projects" asp-action="Create" class="btn btn-primary btn-sm">Post a project</a>
+</div>
+
+@if (!Model.MyProjects.Any())
+{
+    <p class="text-muted mb-5">You have not posted a project yet.</p>
+}
+else
+{
+    <div class="list-group mb-5">
+        @foreach (var project in Model.MyProjects)
+        {
+            <div class="list-group-item">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span aria-hidden="true">@project.Category.Emoji()</span>
+                        <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id" class="fw-semibold text-decoration-none">@project.Title</a>
+                        <partial name="_StatusBadge" model="project.Status" />
+                        @if (project.PendingCount() > 0)
+                        {
+                            <span class="badge rounded-pill sp-pledge-pending">@project.PendingCount() pending</span>
+                        }
+                    </div>
+                    <div class="small">
+                        <partial name="_DeadlineInfo" model="project" />
+                        <a asp-controller="Projects" asp-action="Edit" asp-route-id="@project.Id" class="ms-2">Edit</a>
+                    </div>
+                </div>
+                <div style="max-width: 500px">
+                    <partial name="_SkillsProgress" model="project" />
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@* The knowledge I offered *@
+<h2 class="h4 mb-3">Knowledge I offered</h2>
+
+@if (!Model.MyPledges.Any())
+{
+    <p class="text-muted">You have not offered your knowledge yet. <a asp-controller="Projects" asp-action="Index">Find a project</a>.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Project</th>
+                <th>Skill</th>
+                <th class="text-end">Hours</th>
+                <th>Offered on</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pledge in Model.MyPledges)
+            {
+                <tr>
+                    <td><a asp-controller="Projects" asp-action="Details" asp-route-id="@pledge.ProjectId">@pledge.Project?.Title</a></td>
+                    <td>@pledge.Skill?.Name</td>
+                    <td class="text-end">@pledge.Hours</td>
+                    <td class="text-muted">@pledge.CreatedAt.ToString("d MMM yyyy")</td>
+                    <td><partial name="_PledgeStatusBadge" model="pledge.Status" /></td>
+                    <td class="text-end">
+                        <form asp-controller="Pledges" asp-action="Withdraw" asp-route-id="@pledge.Id" asp-route-returnUrl="@returnUrl" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Withdraw</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="2">Total</th>
+                <th class="text-end">@Model.HoursOffered</th>
+                <th colspan="3"></th>
+            </tr>
+        </tfoot>
+    </table>
+}

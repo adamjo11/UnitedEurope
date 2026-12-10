@@ -1,0 +1,14 @@
+@model UserLinkModel
+@inject ProfileLookup Profiles
+
+@* Round avatar with the student's initials (first letter of the e-mail without a profile) *@
+@{
+    var profile = await Profiles.GetAsync(Model.UserId);
+    var initials = profile is not null
+        ? string.Concat(profile.DisplayName.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(w => char.ToUpperInvariant(w[0])))
+        : (string.IsNullOrEmpty(Model.FallbackName) ? "?" : Model.FallbackName[..1]).ToUpperInvariant();
+}
+
+<span class="sp-avatar-sm" aria-hidden="true">@initials</span>

@@ -1,0 +1,1363 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* "X days left" in the last week of a project */
+.text-deadline-soon {
+  color: #d9480f;
+}
+
+/* =====================================================================
+   SkillPledge theme – neon lime on dark olive, off-white paper,
+   big bold uppercase headlines. Overrides Bootstrap 5.3 variables.
+   ===================================================================== */
+:root {
+  --sp-lime: #cbf902;
+  --sp-lime-dark: #a9d000;
+  --sp-ink: #2d3126;
+  --sp-ink-soft: #3a3f31;
+  --sp-paper: #f4f3f1;
+  --sp-stone: #7f8177;
+  --sp-radius: 20px;
+
+  --bs-body-bg: var(--sp-paper);
+  --bs-body-color: var(--sp-ink);
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-secondary-color: var(--sp-stone);
+  --bs-border-color: rgba(45, 49, 38, 0.15);
+  --bs-link-color: var(--sp-ink);
+  --bs-link-color-rgb: 45, 49, 38;
+  --bs-link-hover-color: var(--sp-ink);
+  --bs-link-hover-color-rgb: 45, 49, 38;
+  --bs-primary: var(--sp-ink);
+  --bs-primary-rgb: 45, 49, 38;
+  --bs-success: var(--sp-lime-dark);
+  --bs-success-rgb: 169, 208, 0;
+}
+
+body {
+  background: var(--sp-paper);
+  color: var(--sp-ink);
+}
+
+.text-muted {
+  color: var(--sp-stone) !important;
+}
+
+/* Headlines: heavy, uppercase, tight */
+h1, h2, .h1, .h2, .display-5 {
+  font-family: "Archivo", "Inter", system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+h3, h4, h5, h6, .h3, .h4, .h5, .h6, .card-title {
+  font-family: "Archivo", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Links: ink with a lime underline on hover */
+a {
+  color: var(--sp-ink);
+  text-decoration-color: var(--sp-lime-dark);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--sp-ink);
+  text-decoration-thickness: 3px;
+}
+
+::selection {
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+}
+
+/* ---------- Navigation ---------- */
+.sp-nav {
+  background: var(--sp-ink);
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.sp-wordmark {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  color: var(--sp-paper) !important;
+}
+
+.sp-dot {
+  color: var(--sp-lime);
+}
+
+.sp-nav .nav-link {
+  color: rgba(244, 243, 241, 0.75);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem !important;
+}
+
+.sp-nav .nav-link:hover,
+.sp-nav .nav-link:focus {
+  color: var(--sp-ink);
+  background: var(--sp-lime);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+.btn-sm {
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--sp-ink);
+  --bs-btn-bg: var(--sp-lime);
+  --bs-btn-border-color: var(--sp-lime);
+  --bs-btn-hover-color: var(--sp-lime);
+  --bs-btn-hover-bg: var(--sp-ink);
+  --bs-btn-hover-border-color: var(--sp-ink);
+  --bs-btn-active-color: var(--sp-lime);
+  --bs-btn-active-bg: var(--sp-ink);
+  --bs-btn-active-border-color: var(--sp-ink);
+  --bs-btn-focus-shadow-rgb: 203, 249, 2;
+}
+
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--sp-ink);
+  --bs-btn-border-color: var(--sp-ink);
+  --bs-btn-hover-color: var(--sp-lime);
+  --bs-btn-hover-bg: var(--sp-ink);
+  --bs-btn-hover-border-color: var(--sp-ink);
+  --bs-btn-active-color: var(--sp-lime);
+  --bs-btn-active-bg: var(--sp-ink);
+  --bs-btn-active-border-color: var(--sp-ink);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus,
+.form-control:focus, .form-check-input:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.25rem rgba(203, 249, 2, 0.6);
+  border-color: var(--sp-ink);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 0;
+  border-radius: var(--sp-radius);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06), 0 8px 24px rgba(45, 49, 38, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(45, 49, 38, 0.08), 0 18px 40px rgba(45, 49, 38, 0.12);
+}
+
+.card .card-body {
+  padding: 1.4rem;
+}
+
+.card-title a {
+  color: var(--sp-ink);
+  text-decoration: none;
+}
+
+/* ---------- Progress bars ---------- */
+.progress {
+  --bs-progress-bg: rgba(45, 49, 38, 0.1);
+  --bs-progress-bar-bg: var(--sp-lime-dark);
+  border-radius: 999px;
+}
+
+.progress-bar.bg-success {
+  background-color: var(--sp-ink) !important;
+}
+
+/* ---------- Badges and skill chips ---------- */
+.badge {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge.text-bg-light {
+  background: var(--sp-paper) !important;
+  color: var(--sp-ink) !important;
+  border-color: rgba(45, 49, 38, 0.2) !important;
+}
+
+.badge.text-bg-success,
+.badge.bg-success {
+  background: var(--sp-lime) !important;
+  color: var(--sp-ink) !important;
+  border-color: var(--sp-lime) !important;
+}
+
+.badge.bg-secondary {
+  background: var(--sp-stone) !important;
+}
+
+.badge.text-bg-primary {
+  background: var(--sp-ink) !important;
+  color: var(--sp-lime) !important;
+}
+
+/* ---------- Forms, tables, alerts ---------- */
+.form-control, .form-select {
+  border-radius: 12px;
+  border-color: rgba(45, 49, 38, 0.2);
+  background-color: #fff;
+}
+
+.form-check-input:checked {
+  background-color: var(--sp-ink);
+  border-color: var(--sp-ink);
+}
+
+.table {
+  --bs-table-bg: transparent;
+}
+
+.table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sp-stone);
+}
+
+.alert {
+  border-radius: 14px;
+  border: 0;
+}
+
+.alert-success {
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+}
+
+.alert-info, .alert-light {
+  background: #fff;
+  color: var(--sp-ink);
+}
+
+.list-group-item {
+  background: #fff;
+}
+
+.list-group {
+  border-radius: var(--sp-radius);
+}
+
+.breadcrumb a {
+  color: var(--sp-stone);
+}
+
+/* ---------- Stat tiles (home page and My SkillPledge) ---------- */
+.sp-stat {
+  background: #fff;
+  border-radius: var(--sp-radius);
+  padding: 1.4rem 1rem;
+  height: 100%;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06);
+}
+
+.sp-stat-number {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.sp-stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sp-stone);
+  margin-top: 0.4rem;
+}
+
+.sp-stat-accent {
+  background: var(--sp-lime);
+}
+
+.sp-stat-accent .sp-stat-label {
+  color: var(--sp-ink);
+}
+
+/* ---------- Home hero: full-width dark band ---------- */
+.sp-hero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -1.5rem;
+  background: var(--sp-ink);
+  color: var(--sp-paper);
+  padding: 5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-hero h1 {
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  color: var(--sp-paper);
+  margin-bottom: 1.5rem;
+}
+
+.sp-hero .sp-highlight {
+  color: var(--sp-lime);
+}
+
+.sp-hero .lead {
+  color: rgba(244, 243, 241, 0.75);
+  max-width: 640px;
+}
+
+.sp-hero .btn-outline-light {
+  --bs-btn-color: var(--sp-paper);
+  --bs-btn-border-color: rgba(244, 243, 241, 0.5);
+  --bs-btn-hover-color: var(--sp-ink);
+  --bs-btn-hover-bg: var(--sp-paper);
+  --bs-btn-hover-border-color: var(--sp-paper);
+}
+
+.sp-hero-blob {
+  position: absolute;
+  right: -10vw;
+  top: -10vw;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(203, 249, 2, 0.35) 0%, rgba(203, 249, 2, 0) 65%);
+  pointer-events: none;
+}
+
+/* ---------- Scrolling skills ticker under the hero ---------- */
+.sp-ticker {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.8rem 0;
+  margin-bottom: 3rem;
+}
+
+.sp-ticker-track {
+  display: inline-block;
+  animation: sp-ticker 40s linear infinite;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.sp-ticker-track span {
+  margin: 0 1.2rem;
+}
+
+@keyframes sp-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-ticker-track { animation: none; }
+  .card, .card:hover { transition: none; transform: none; }
+}
+
+/* ---------- Footer ---------- */
+.sp-footer {
+  background: var(--sp-ink);
+  color: rgba(244, 243, 241, 0.6);
+  font-size: 0.85rem;
+}
+
+.sp-footer a {
+  color: var(--sp-lime);
+}
+
+body {
+  margin-bottom: 80px;
+}
+
+/* Stop the full-width hero from causing a sideways scrollbar.
+   "clip" instead of "hidden": hidden turns the page into a scroll box and breaks the sticky sidebar. */
+html, body {
+  overflow-x: clip;
+}
+
+/* =====================================================================
+   Extra features: covers, profiles, pledge status, comments, helpers,
+   counter, empty states and dark mode
+   ===================================================================== */
+
+/* ---------- Project cover per category (the automatic "project image") ---------- */
+.sp-cover {
+  position: relative;
+  height: 86px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0.7rem 1.2rem;
+  color: var(--sp-ink);
+  overflow: hidden;
+}
+
+.sp-cover-lg {
+  height: 170px;
+  border-radius: var(--sp-radius);
+  padding: 1.2rem 1.6rem;
+}
+
+.sp-cover-emoji {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  font-size: 3.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.15));
+}
+
+.sp-cover-lg .sp-cover-emoji {
+  font-size: 6rem;
+  right: 2rem;
+}
+
+.sp-cover-label {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}
+
+.sp-cat-tech      { background: linear-gradient(135deg, #cbf902 0%, #7fe0c6 100%); }
+.sp-cat-business  { background: linear-gradient(135deg, #2d3126 0%, #5f6a3b 100%); }
+.sp-cat-creative  { background: linear-gradient(135deg, #ffb4d1 0%, #cbf902 100%); }
+.sp-cat-social    { background: linear-gradient(135deg, #ffd166 0%, #ff9f7a 100%); }
+.sp-cat-event     { background: linear-gradient(135deg, #b8a6ff 0%, #ff8fd2 100%); }
+.sp-cat-education { background: linear-gradient(135deg, #9fd8ff 0%, #cbf902 100%); }
+.sp-cat-other     { background: linear-gradient(135deg, #e4e3dc 0%, #c9cbbf 100%); }
+
+.sp-cat-business .sp-cover-label {
+  background: var(--sp-lime);
+}
+
+/* Links inside a card with a stretched link stay clickable */
+.card .sp-user-link {
+  position: relative;
+  z-index: 2;
+}
+
+.sp-user-link {
+  font-weight: 600;
+}
+
+/* ---------- Pledge status badges ---------- */
+.sp-pledge-pending {
+  background: #ffd166;
+  color: var(--sp-ink);
+}
+
+.sp-pledge-accepted {
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+}
+
+.sp-pledge-declined {
+  background: rgba(45, 49, 38, 0.12);
+  color: var(--sp-stone);
+  text-decoration: line-through;
+}
+
+/* ---------- Empty states ---------- */
+.sp-empty {
+  background: #fff;
+  border: 2px dashed rgba(45, 49, 38, 0.15);
+  border-radius: var(--sp-radius);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.sp-empty-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Comments ---------- */
+.sp-comment {
+  background: #fff;
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06);
+}
+
+/* ---------- Top helpers ---------- */
+.sp-helper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.6rem 0.9rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06);
+}
+
+.sp-helper-rank {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  background: var(--sp-paper);
+  flex-shrink: 0;
+}
+
+.sp-helper-first {
+  background: var(--sp-lime);
+}
+
+/* ---------- Profile page ---------- */
+.sp-profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  background: var(--sp-ink);
+  color: var(--sp-paper);
+  border-radius: var(--sp-radius);
+  padding: 2rem;
+}
+
+.sp-profile-head h1 {
+  color: var(--sp-paper);
+}
+
+.sp-profile-bio {
+  color: rgba(244, 243, 241, 0.75);
+  max-width: 640px;
+}
+
+.sp-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Character counter ---------- */
+.sp-counter {
+  font-size: 0.75rem;
+  color: var(--sp-stone);
+  text-align: right;
+  margin-top: 0.25rem;
+}
+
+.sp-counter-near {
+  color: #d9480f;
+  font-weight: 700;
+}
+
+/* ---------- Light / dark toggle ---------- */
+.sp-theme-toggle {
+  background: transparent;
+  border: 1px solid rgba(244, 243, 241, 0.3);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem !important;
+  line-height: 1.4;
+}
+
+.sp-theme-toggle:hover {
+  background: var(--sp-lime);
+}
+
+/* =====================================================================
+   Dark mode (html[data-bs-theme="dark"]): olive-black paper, light text
+   ===================================================================== */
+html[data-bs-theme="dark"] {
+  --sp-surface: #2d3126;
+  --sp-bg: #1c1f17;
+  --bs-body-bg: var(--sp-bg);
+  --bs-body-color: var(--sp-paper);
+  --bs-secondary-color: #a9ab9f;
+  --bs-border-color: rgba(244, 243, 241, 0.15);
+  --bs-link-color: var(--sp-paper);
+  --bs-link-color-rgb: 244, 243, 241;
+  --bs-link-hover-color: var(--sp-lime);
+  --bs-link-hover-color-rgb: 203, 249, 2;
+  --bs-emphasis-color: var(--sp-paper);
+  color-scheme: dark;
+}
+
+html[data-bs-theme="dark"] body {
+  background: var(--sp-bg);
+  color: var(--sp-paper);
+}
+
+html[data-bs-theme="dark"] a,
+html[data-bs-theme="dark"] .card-title a,
+html[data-bs-theme="dark"] .text-body {
+  color: var(--sp-paper) !important;
+}
+
+html[data-bs-theme="dark"] .text-muted {
+  color: #a9ab9f !important;
+}
+
+html[data-bs-theme="dark"] .card,
+html[data-bs-theme="dark"] .sp-stat:not(.sp-stat-accent),
+html[data-bs-theme="dark"] .sp-comment,
+html[data-bs-theme="dark"] .sp-helper,
+html[data-bs-theme="dark"] .sp-empty,
+html[data-bs-theme="dark"] .list-group-item,
+html[data-bs-theme="dark"] .alert-info,
+html[data-bs-theme="dark"] .alert-light {
+  background: var(--sp-surface);
+  color: var(--sp-paper);
+  border-color: rgba(244, 243, 241, 0.12);
+}
+
+html[data-bs-theme="dark"] .sp-stat-accent,
+html[data-bs-theme="dark"] .sp-stat-accent .sp-stat-label {
+  color: var(--sp-ink);
+}
+
+html[data-bs-theme="dark"] .form-control,
+html[data-bs-theme="dark"] .form-select {
+  background-color: var(--sp-surface);
+  color: var(--sp-paper);
+  border-color: rgba(244, 243, 241, 0.2);
+}
+
+html[data-bs-theme="dark"] .btn-outline-primary,
+html[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--sp-paper);
+  --bs-btn-border-color: rgba(244, 243, 241, 0.5);
+  --bs-btn-hover-color: var(--sp-ink);
+  --bs-btn-hover-bg: var(--sp-lime);
+  --bs-btn-hover-border-color: var(--sp-lime);
+}
+
+html[data-bs-theme="dark"] .btn-primary,
+html[data-bs-theme="dark"] .btn-primary:hover {
+  color: var(--sp-ink) !important;
+}
+
+html[data-bs-theme="dark"] .badge.text-bg-light,
+html[data-bs-theme="dark"] .sp-helper-rank:not(.sp-helper-first) {
+  background: #3a3f31 !important;
+  color: var(--sp-paper) !important;
+}
+
+html[data-bs-theme="dark"] .badge.text-bg-success,
+html[data-bs-theme="dark"] .sp-pledge-accepted,
+html[data-bs-theme="dark"] .sp-pledge-pending,
+html[data-bs-theme="dark"] .sp-helper-first,
+html[data-bs-theme="dark"] .sp-cover {
+  color: var(--sp-ink) !important;
+}
+
+html[data-bs-theme="dark"] .sp-cover a {
+  color: var(--sp-ink) !important;
+}
+
+html[data-bs-theme="dark"] .progress {
+  --bs-progress-bg: rgba(244, 243, 241, 0.12);
+  --bs-progress-bar-bg: var(--sp-lime);
+}
+
+html[data-bs-theme="dark"] .progress-bar.bg-success {
+  background-color: var(--sp-lime) !important;
+}
+
+html[data-bs-theme="dark"] .table {
+  --bs-table-color: var(--sp-paper);
+}
+
+html[data-bs-theme="dark"] .sp-profile-head {
+  background: var(--sp-surface);
+}
+
+html[data-bs-theme="dark"] .sp-hero {
+  background: #14160f;
+}
+
+html[data-bs-theme="dark"] .sp-nav {
+  background: #14160f;
+}
+
+html[data-bs-theme="dark"] .sp-footer {
+  background: #14160f;
+}
+
+html[data-bs-theme="dark"] .sp-footer a,
+html[data-bs-theme="dark"] .sp-ticker a {
+  color: var(--sp-lime) !important;
+}
+
+html[data-bs-theme="dark"] .breadcrumb-item.active {
+  color: #a9ab9f;
+}
+
+/* Dark mode: keep dark text on lime/light hover backgrounds */
+html[data-bs-theme="dark"] .btn-outline-primary:hover,
+html[data-bs-theme="dark"] .btn-outline-secondary:hover,
+html[data-bs-theme="dark"] .sp-hero .btn-outline-light:hover,
+html[data-bs-theme="dark"] .sp-nav .nav-link:hover,
+html[data-bs-theme="dark"] .sp-nav .nav-link:focus {
+  color: var(--sp-ink) !important;
+}
+
+/* ---------- Project pictures ---------- */
+.sp-cover-photo {
+  background-size: cover;
+  background-position: center;
+}
+
+.sp-cover-photo .sp-cover-label {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.sp-form-thumb {
+  width: 120px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ---------- Track bar ---------- */
+.sp-track {
+  background: #fff;
+  border-radius: var(--sp-radius);
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06);
+}
+
+.sp-track-number {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.sp-track-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sp-stone);
+  margin-left: 0.3rem;
+}
+
+/* ---------- Help page ---------- */
+.sp-faq .accordion-item {
+  border: 0;
+  border-radius: 14px !important;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.sp-faq .accordion-button {
+  font-weight: 700;
+  background: #fff;
+  color: var(--sp-ink);
+  box-shadow: none;
+}
+
+.sp-faq .accordion-button:not(.collapsed) {
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+}
+
+.sp-support-card {
+  background: var(--sp-ink);
+  color: var(--sp-paper);
+  border-radius: var(--sp-radius);
+  padding: 2rem;
+}
+
+.sp-support-card h2 {
+  color: var(--sp-paper);
+}
+
+/* ---------- Footer social links ---------- */
+.sp-social {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sp-social a {
+  border: 1px solid rgba(244, 243, 241, 0.25);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  text-decoration: none;
+  line-height: 1.6;
+  font-size: 0.8rem;
+}
+
+.sp-social a:hover {
+  background: var(--sp-lime);
+  color: var(--sp-ink) !important;
+}
+
+/* Dark mode for the new parts */
+html[data-bs-theme="dark"] .sp-track,
+html[data-bs-theme="dark"] .sp-faq .accordion-item,
+html[data-bs-theme="dark"] .sp-faq .accordion-button.collapsed {
+  background: var(--sp-surface);
+  color: var(--sp-paper);
+}
+
+html[data-bs-theme="dark"] .sp-faq .accordion-button:not(.collapsed) {
+  color: var(--sp-ink) !important;
+}
+
+html[data-bs-theme="dark"] .sp-support-card {
+  background: #14160f;
+}
+
+html[data-bs-theme="dark"] .sp-support-card .btn-primary {
+  color: var(--sp-ink) !important;
+}
+
+/* ---------- Whole project pictures (no cropping) ---------- */
+/* Project page: the full picture at its own proportions, category colour around narrow pictures */
+.sp-photo {
+  position: relative;
+  margin: 0;
+  border-radius: var(--sp-radius);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sp-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 560px;
+  width: auto;
+  height: auto;
+}
+
+/* Cards: the whole picture fits inside the frame */
+.sp-card-photo {
+  position: relative;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sp-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sp-photo-label {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.8rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--sp-ink);
+}
+
+html[data-bs-theme="dark"] .sp-photo-label {
+  color: var(--sp-ink) !important;
+}
+
+/* =====================================================================
+   Design polish: project page sidebar, pledge cards, form chips,
+   hours slider, login/register, toasts, mobile
+   ===================================================================== */
+.min-w-0 {
+  min-width: 0;
+}
+
+.sp-lead-text {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+/* ---------- Small avatar with initials ---------- */
+.sp-avatar-sm {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Sticky sidebar on the project page ---------- */
+@media (min-width: 992px) {
+  .sp-sidebar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 1.5rem;
+    z-index: 5;
+  }
+}
+
+.sp-side-card {
+  background: #fff;
+  border-radius: var(--sp-radius);
+  padding: 1.4rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06), 0 8px 24px rgba(45, 49, 38, 0.06);
+}
+
+.sp-side-number {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.sp-side-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sp-stone);
+  margin-top: 0.3rem;
+}
+
+/* ---------- Pledge cards ---------- */
+.sp-pledge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #fff;
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06);
+  border-left: 5px solid var(--sp-lime);
+}
+
+.sp-pledge-card-pending {
+  border-left-color: #ffd166;
+}
+
+.sp-pledge-card-declined {
+  border-left-color: rgba(45, 49, 38, 0.15);
+  opacity: 0.65;
+}
+
+.sp-pledge-hours {
+  text-align: center;
+  flex-shrink: 0;
+  min-width: 64px;
+}
+
+.sp-pledge-hours-number {
+  display: block;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.sp-pledge-hours-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sp-stone);
+}
+
+.sp-comment-form {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06);
+}
+
+/* ---------- Forms: card, chips, steps, slider ---------- */
+.sp-form-card {
+  background: #fff;
+  border-radius: var(--sp-radius);
+  padding: 1.8rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06), 0 8px 24px rgba(45, 49, 38, 0.06);
+}
+
+.form-label {
+  font-weight: 700;
+}
+
+.sp-chip-toggle {
+  border: 1.5px solid rgba(45, 49, 38, 0.25);
+  background: #fff;
+  color: var(--sp-ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.9rem;
+  letter-spacing: 0;
+}
+
+.sp-chip-toggle:hover {
+  border-color: var(--sp-ink);
+  background: var(--sp-paper);
+  color: var(--sp-ink);
+}
+
+.btn-check:checked + .sp-chip-toggle {
+  background: var(--sp-lime);
+  border-color: var(--sp-lime);
+  color: var(--sp-ink);
+}
+
+.btn-check:checked + .sp-chip-toggle::before {
+  content: "✓ ";
+}
+
+.btn-check:focus-visible + .sp-chip-toggle {
+  box-shadow: 0 0 0 0.25rem rgba(203, 249, 2, 0.6);
+}
+
+.sp-chip-lg {
+  font-size: 0.95rem;
+  padding: 0.55rem 1.1rem;
+}
+
+.sp-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--sp-ink);
+  color: var(--sp-lime);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 0.8rem;
+  margin-right: 0.4rem;
+}
+
+.sp-hours-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 96px;
+}
+
+.sp-hours-box .form-control {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+}
+
+.form-range::-webkit-slider-thumb {
+  background: var(--sp-ink);
+}
+
+.form-range::-moz-range-thumb {
+  background: var(--sp-ink);
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--sp-lime);
+}
+
+.form-range::-moz-range-track {
+  background: var(--sp-lime);
+}
+
+.sp-preview-card:hover {
+  transform: none;
+}
+
+.sp-preview-desc {
+  word-break: break-word;
+}
+
+/* ---------- Login and Register ---------- */
+.sp-auth-intro {
+  text-align: center;
+  margin: 1.5rem 0 1rem;
+}
+
+.sp-wordmark-dark {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.sp-auth > h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.sp-auth .row {
+  justify-content: center;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* The first column holds the login/register form: one centred white card
+   (selected by position, so it works whatever column class the Identity page uses) */
+.sp-auth .row > :first-child {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #fff;
+  border-radius: var(--sp-radius);
+  padding: 2rem;
+  box-shadow: 0 1px 2px rgba(45, 49, 38, 0.06), 0 12px 32px rgba(45, 49, 38, 0.1);
+}
+
+/* External logins ("Use another service to log in") are not used: hide every other column */
+.sp-auth .row > :not(:first-child) {
+  display: none !important;
+}
+
+.sp-auth hr {
+  display: none;
+}
+
+.sp-auth h2 {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sp-stone);
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.sp-auth .form-floating > .form-control {
+  border-radius: 12px;
+}
+
+.sp-auth-demo {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--sp-stone);
+  margin-top: 1.2rem;
+}
+
+/* ---------- Toast messages ---------- */
+.sp-toasts {
+  z-index: 1080;
+}
+
+.sp-toast {
+  border: 0;
+  border-radius: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(45, 49, 38, 0.25);
+}
+
+.sp-toast-success {
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+}
+
+.sp-toast-warning {
+  background: #ffd166;
+  color: var(--sp-ink);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767.98px) {
+  .sp-hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .sp-hero h1 {
+    font-size: 2.6rem;
+  }
+
+  footer.sp-footer.footer {
+    position: static;
+    white-space: normal;
+    line-height: 1.8;
+    padding: 1rem 0;
+  }
+
+  body {
+    margin-bottom: 0;
+  }
+
+  .sp-cover-lg {
+    height: 120px;
+  }
+
+  .sp-cover-lg .sp-cover-emoji {
+    font-size: 4rem;
+  }
+
+  .sp-profile-head {
+    padding: 1.4rem;
+  }
+
+  .sp-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.6rem;
+  }
+
+  .sp-stat-number {
+    font-size: 2rem;
+  }
+
+  .sp-form-card,
+  .sp-auth .row > :first-child {
+    padding: 1.3rem;
+  }
+
+  .sp-pledge-card {
+    padding: 0.9rem;
+    gap: 0.75rem;
+  }
+
+  .sp-pledge-hours-number {
+    font-size: 1.4rem;
+  }
+
+  .sp-side-number {
+    font-size: 1.5rem;
+  }
+
+  .sp-wordmark-dark {
+    font-size: 1.8rem;
+  }
+
+  .toast-container.sp-toasts {
+    left: 0;
+    right: 0;
+  }
+}
+
+/* ---------- Dark mode for the polished parts ---------- */
+html[data-bs-theme="dark"] .sp-side-card,
+html[data-bs-theme="dark"] .sp-pledge-card,
+html[data-bs-theme="dark"] .sp-comment-form,
+html[data-bs-theme="dark"] .sp-form-card,
+html[data-bs-theme="dark"] .sp-auth .row > :first-child {
+  background: var(--sp-surface);
+  color: var(--sp-paper);
+}
+
+html[data-bs-theme="dark"] .sp-chip-toggle {
+  background: transparent;
+  color: var(--sp-paper);
+  border-color: rgba(244, 243, 241, 0.3);
+}
+
+html[data-bs-theme="dark"] .btn-check:checked + .sp-chip-toggle,
+html[data-bs-theme="dark"] .sp-avatar-sm,
+html[data-bs-theme="dark"] .sp-toast {
+  color: var(--sp-ink);
+}
+
+html[data-bs-theme="dark"] .sp-step {
+  background: var(--sp-lime);
+  color: var(--sp-ink);
+}
+
+.sp-auth-demo code {
+  color: var(--sp-ink);
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+}
+
+html[data-bs-theme="dark"] .sp-auth-demo code {
+  background: var(--sp-surface);
+  color: var(--sp-lime);
+}
+
+/* ---------- Home hero: reveal effect (canvas under the headline) ---------- */
+.sp-hero-reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sp-hero > .container {
+  z-index: 1;
+}
+
+.sp-hero h1,
+.sp-hero .lead {
+  text-shadow: 0 2px 18px rgba(20, 22, 15, 0.55);
+}

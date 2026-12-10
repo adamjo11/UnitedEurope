@@ -1,0 +1,18 @@
+@model TrackRecord
+
+@* Track bar: supported projects and how many of them are finished *@
+<div class="sp-track">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+        <div>
+            <span class="sp-track-number">@Model.Supported</span>
+            <span class="sp-track-label">@(Model.Supported == 1 ? "project" : "projects") supported</span>
+        </div>
+        <div class="text-end small">
+            <span class="fw-bold">@Model.Finished finished</span>
+            <span class="text-muted">· @Model.InProgress still running</span>
+        </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Finished projects" aria-valuenow="@Model.FinishedPercent" aria-valuemin="0" aria-valuemax="100" style="height: 12px">
+        <div class="progress-bar bg-success" style="width: @(Model.FinishedPercent)%"></div>
+    </div>
+</div>

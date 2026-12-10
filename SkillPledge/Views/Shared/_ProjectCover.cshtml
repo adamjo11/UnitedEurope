@@ -1,0 +1,22 @@
+@model Project
+@inject ProjectImageStore Images
+
+@* Project picture if uploaded, otherwise a coloured cover with the category icon *@
+@{
+    var imageUrl = Images.GetUrl(Model.Id);
+}
+
+@if (imageUrl is not null)
+{
+    <div class="sp-card-photo @Model.Category.CssClass()">
+        <img src="@imageUrl" alt="Picture of @Model.Title" loading="lazy" />
+        <span class="sp-cover-label sp-photo-label">@Model.Category.Emoji() @Model.Category.DisplayName()</span>
+    </div>
+}
+else
+{
+    <div class="sp-cover @Model.Category.CssClass()">
+        <span class="sp-cover-emoji" aria-hidden="true">@Model.Category.Emoji()</span>
+        <span class="sp-cover-label">@Model.Category.DisplayName()</span>
+    </div>
+}

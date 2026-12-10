@@ -1,0 +1,13 @@
+@model ProjectFormViewModel
+
+@{
+    ViewData["Title"] = "Edit project";
+}
+
+<h1 class="mb-4">Edit project</h1>
+
+<partial name="_ProjectForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

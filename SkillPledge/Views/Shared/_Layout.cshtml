@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SkillPledge</title>
+    @* Apply the saved light/dark theme before the page draws (no flash) *@
+    <script>
+        try {
+            if (localStorage.getItem('sp-theme') === 'dark') {
+                document.documentElement.setAttribute('data-bs-theme', 'dark');
+            }
+        } catch (e) { }
+    </script>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SkillPledge.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark sp-nav mb-4" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand sp-wordmark" asp-area="" asp-controller="Home" asp-action="Index">SkillPledge<span class="sp-dot">.</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Projects" asp-action="Index">Projects</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">My SkillPledge</a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Help">Help</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm sp-theme-toggle" id="sp-theme-toggle" aria-label="Switch light or dark mode" title="Light / dark mode">🌙</button>
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        @{
+            // Login and Register get their own centred card style (see .sp-auth in site.css)
+            var page = ViewContext.RouteData.Values["page"]?.ToString();
+            var isAuthPage = page is "/Account/Login" or "/Account/Register";
+        }
+        <main role="main" class="pb-3 @(isAuthPage ? "sp-auth" : "")">
+            @if (isAuthPage)
+            {
+                <div class="sp-auth-intro">
+                    <span class="sp-wordmark-dark">SkillPledge<span class="sp-dot">.</span></span>
+                    <p class="mb-0">Back projects with knowledge, not money.</p>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    @* Success and warning messages after an action (set with TempData in the controllers) *@
+    <div class="toast-container position-fixed bottom-0 end-0 p-3 sp-toasts">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="toast sp-toast sp-toast-success" role="status" aria-live="polite" aria-atomic="true" data-sp-toast>
+                <div class="d-flex align-items-center">
+                    <div class="toast-body">✓ @success</div>
+                    <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["Warning"] is string warning)
+        {
+            <div class="toast sp-toast sp-toast-warning" role="alert" aria-live="assertive" aria-atomic="true" data-sp-toast>
+                <div class="d-flex align-items-center">
+                    <div class="toast-body">⚠ @warning</div>
+                    <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <footer class="footer sp-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>
+                &copy; 2026 SkillPledge ·
+                <a asp-area="" asp-controller="Home" asp-action="Help">Help &amp; support</a> ·
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </span>
+            @* Social media – replace the links with your team's own accounts *@
+            <span class="sp-social">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="SkillPledge on Instagram">Instagram</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="SkillPledge on LinkedIn">LinkedIn</a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="SkillPledge on TikTok">TikTok</a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="SkillPledge on YouTube">YouTube</a>
+            </span>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

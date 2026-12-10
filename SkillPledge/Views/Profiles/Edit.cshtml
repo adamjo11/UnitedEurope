@@ -1,0 +1,54 @@
+@model ProfileFormViewModel
+
+@{
+    ViewData["Title"] = "Edit profile";
+}
+
+<h1 class="mb-2">Edit profile</h1>
+<p class="text-muted mb-4">Your profile is public: other students see it when you post a project or offer your knowledge.</p>
+
+<form asp-action="Edit" method="post" style="max-width: 700px">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="DisplayName" class="form-label"></label>
+        <input asp-for="DisplayName" class="form-control" placeholder="e.g. Ana Kovač" />
+        <span asp-validation-for="DisplayName" class="text-danger"></span>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label asp-for="University" class="form-label"></label>
+            <input asp-for="University" class="form-control" placeholder="e.g. EFOS Osijek" />
+            <span asp-validation-for="University" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="StudyField" class="form-label"></label>
+            <input asp-for="StudyField" class="form-control" placeholder="e.g. Marketing" />
+            <span asp-validation-for="StudyField" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Country" class="form-label"></label>
+        <input asp-for="Country" class="form-control" placeholder="e.g. Croatia" style="max-width: 320px" />
+        <span asp-validation-for="Country" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Bio" class="form-label">Short bio</label>
+        <textarea asp-for="Bio" class="form-control" rows="4" maxlength="500" data-counter
+                  placeholder="What do you study, what are you good at, what do you like to help with?"></textarea>
+        <span asp-validation-for="Bio" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary">Save profile</button>
+        <a asp-controller="Profiles" asp-action="Me" class="btn btn-outline-secondary">Cancel</a>
+        <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-link text-muted ms-auto">Account settings (e-mail, password)</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

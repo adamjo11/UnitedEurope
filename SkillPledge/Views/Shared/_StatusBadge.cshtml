@@ -1,0 +1,13 @@
+@model ProjectStatus
+
+@{
+    var (css, text) = Model switch
+    {
+        ProjectStatus.Open => ("bg-success", "Open"),
+        ProjectStatus.InProgress => ("bg-warning text-dark", "In progress"),
+        ProjectStatus.Completed => ("bg-secondary", "Completed"),
+        _ => ("bg-light text-dark", Model.ToString())
+    };
+}
+
+<span class="badge @css">@text</span>

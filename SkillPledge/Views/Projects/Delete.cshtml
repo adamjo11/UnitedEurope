@@ -1,0 +1,24 @@
+@model Project
+
+@{
+    ViewData["Title"] = "Delete project";
+}
+
+<h1 class="mb-3">Delete project</h1>
+
+<div class="alert alert-warning" style="max-width: 700px">
+    <p class="mb-1">Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+    @if (Model.Pledges.Any())
+    {
+        <p class="mb-0">Its @Model.Pledges.Count pledge(s) and all comments will be deleted too.</p>
+    }
+    else
+    {
+        <p class="mb-0">This cannot be undone.</p>
+    }
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+</form>

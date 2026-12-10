@@ -1,0 +1,128 @@
+@model ProjectFormViewModel
+
+@* Shared by Create and Edit: the form on the left, a live preview of the project card on the right *@
+@{
+    var selectedCategory = Model.Category;
+    var daysLeft = Model.Deadline.DayNumber - ProjectRules.Today.DayNumber;
+}
+
+<div class="row g-4 g-lg-5">
+    <div class="col-lg-7">
+        <form asp-action="@(Model.IsNew ? "Create" : "Edit")" asp-route-id="@(Model.IsNew ? (int?)null : Model.Id)"
+              method="post" enctype="multipart/form-data" class="sp-form-card" data-project-form>
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control form-control-lg" placeholder="e.g. Indie game: Drava Runner" data-preview="title" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="6" maxlength="2000" data-counter data-preview="description"
+                          placeholder="What is the project, what is already done and what help do you need?"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                    <label asp-for="Category" class="form-label"></label>
+                    <select asp-for="Category" class="form-select" data-preview="category">
+                        @foreach (var category in Enum.GetValues<ProjectCategory>())
+                        {
+                            <option value="@category" data-emoji="@category.Emoji()" data-css="@category.CssClass()">@category.Emoji() @category.DisplayName()</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="Deadline" class="form-label"></label>
+                    <input asp-for="Deadline" type="date" class="form-control" data-preview="deadline" />
+                    <span asp-validation-for="Deadline" class="text-danger"></span>
+                </div>
+            </div>
+
+            @if (!Model.IsNew)
+            {
+                <div class="mb-3">
+                    <label asp-for="Status" class="form-label"></label>
+                    <select asp-for="Status" asp-items="Html.GetEnumSelectList<ProjectStatus>()" class="form-select" style="max-width: 260px"></select>
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+            }
+
+            @* Skills as clickable chips *@
+            <fieldset class="mb-3">
+                <legend class="form-label fs-6 mb-2">Skills needed <span class="text-muted small">– click to select</span></legend>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var skill in Model.AvailableSkills)
+                    {
+                        <input type="checkbox" class="btn-check" name="SelectedSkillIds" id="skill-@skill.Id" value="@skill.Id"
+                               autocomplete="off" data-skill-name="@skill.Name" checked="@Model.SelectedSkillIds.Contains(skill.Id)" />
+                        <label class="btn sp-chip-toggle" for="skill-@skill.Id">@skill.Name</label>
+                    }
+                </div>
+                <div><span asp-validation-for="SelectedSkillIds" class="text-danger"></span></div>
+            </fieldset>
+
+            @* Picture with preview *@
+            <div class="mb-4">
+                <label asp-for="Image" class="form-label">Picture <span class="text-muted small">(optional)</span></label>
+                @if (Model.CurrentImageUrl is not null)
+                {
+                    <div class="form-check mb-2">
+                        <input asp-for="RemoveImage" class="form-check-input" data-preview="remove-image" />
+                        <label asp-for="RemoveImage" class="form-check-label"></label>
+                    </div>
+                }
+                <input asp-for="Image" type="file" class="form-control" accept="image/*" data-preview="image" />
+                <div class="form-text">JPG, PNG, WebP, GIF or AVIF, max 2 MB. Without a picture the project gets a coloured cover for its category.</div>
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">@(Model.IsNew ? "Post project" : "Save changes")</button>
+                @if (Model.IsNew)
+                {
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg">Cancel</a>
+                }
+                else
+                {
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-lg">Cancel</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    @* Live preview of the project card *@
+    <div class="col-lg-5">
+        <div class="sp-sidebar">
+            <div class="sp-side-label mb-2">Live preview</div>
+            <div class="card overflow-hidden sp-preview-card" data-project-preview>
+                <div class="sp-card-photo @selectedCategory.CssClass()" data-preview-cover>
+                    <img src="@Model.CurrentImageUrl" alt="" data-preview-img hidden="@(Model.CurrentImageUrl is null)" />
+                    <span class="sp-cover-emoji" aria-hidden="true" data-preview-emoji hidden="@(Model.CurrentImageUrl is not null)">@selectedCategory.Emoji()</span>
+                    <span class="sp-cover-label sp-photo-label" data-preview-category>@selectedCategory.DisplayName()</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title mb-2" data-preview-title>@(string.IsNullOrWhiteSpace(Model.Title) ? "Your project title" : Model.Title)</h5>
+                    <p class="small mb-2">
+                        <span class="text-muted">By you ·</span>
+                        <span class="text-muted" data-preview-deadline>@(daysLeft > 0 ? $"{daysLeft} days left" : "Choose a deadline")</span>
+                    </p>
+                    <div class="mb-2" data-preview-skills>
+                        @foreach (var skill in Model.AvailableSkills.Where(s => Model.SelectedSkillIds.Contains(s.Id)))
+                        {
+                            <span class="badge rounded-pill border me-1 mb-1 text-bg-light">@skill.Name</span>
+                        }
+                    </div>
+                    <p class="small text-muted mb-3 sp-preview-desc" data-preview-description>@(string.IsNullOrWhiteSpace(Model.Description) ? "Your description appears here." : Model.Description)</p>
+                    <div class="small text-muted mb-1">0 of <span data-preview-skill-count>@Model.SelectedSkillIds.Count</span> skills covered</div>
+                    <div class="progress" style="height: 8px"><div class="progress-bar" style="width: 0%"></div></div>
+                </div>
+            </div>
+            <p class="small text-muted mt-3 mb-0">This is how other students see your project in the list.</p>
+        </div>
+    </div>
+</div>

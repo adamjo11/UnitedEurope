@@ -1,0 +1,269 @@
+@using System.Security.Claims
+@model Project
+@inject ProjectImageStore Images
+@inject ProfileLookup Profiles
+
+@{
+    ViewData["Title"] = Model.Title;
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isOwner = userId is not null && userId == Model.OwnerId;
+    var returnUrl = Url.Action("Details", new { id = Model.Id });
+
+    // Share links: the full address of this project page
+    var shareUrl = Url.Action("Details", "Projects", new { id = Model.Id }, Context.Request.Scheme) ?? "";
+    var shareText = $"Help \"{Model.Title}\" on SkillPledge – back it with your knowledge instead of money:";
+    var whatsAppUrl = "https://wa.me/?text=" + Uri.EscapeDataString($"{shareText} {shareUrl}");
+    var linkedInUrl = "https://www.linkedin.com/sharing/share-offsite/?url=" + Uri.EscapeDataString(shareUrl);
+
+    // The owner sees every pledge; others do not see declined pledges of other students
+    var visiblePledges = Model.Pledges
+        .Where(p => isOwner || p.Status != PledgeStatus.Declined || p.UserId == userId)
+        .OrderBy(p => p.Status == PledgeStatus.Pending ? 0 : 1)
+        .ThenByDescending(p => p.CreatedAt)
+        .ToList();
+    var pendingCount = Model.PendingCount();
+    var acceptedCount = Model.AcceptedPledges().Count();
+    var imageUrl = Images.GetUrl(Model.Id);
+    var ownerProfile = await Profiles.GetAsync(Model.OwnerId);
+    var ownerFacts = string.Join(" · ", new[] { ownerProfile?.StudyField, ownerProfile?.University, ownerProfile?.Country }
+        .Where(s => !string.IsNullOrWhiteSpace(s)));
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Projects</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+    </ol>
+</nav>
+
+<div class="row g-4 g-lg-5">
+    @* ===================== Left: the story ===================== *@
+    <div class="col-lg-8">
+        @* Cover: the whole project picture, or the category icon *@
+        @if (imageUrl is not null)
+        {
+            <figure class="sp-photo @Model.Category.CssClass() mb-4">
+                <img src="@imageUrl" alt="Picture of @Model.Title" />
+                <span class="sp-cover-label sp-photo-label">@Model.Category.Emoji() @Model.Category.DisplayName()</span>
+            </figure>
+        }
+        else
+        {
+            <div class="sp-cover sp-cover-lg @Model.Category.CssClass() mb-4">
+                <span class="sp-cover-emoji" aria-hidden="true">@Model.Category.Emoji()</span>
+                <span class="sp-cover-label">@Model.Category.DisplayName()</span>
+            </div>
+        }
+
+        <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
+            <h1 class="mb-0">@Model.Title</h1>
+            <partial name="_StatusBadge" model="Model.Status" />
+        </div>
+
+        <p class="sp-lead-text" style="white-space: pre-line">@Model.Description</p>
+
+        <h2 class="h5 mt-4 mb-2">Skills needed</h2>
+        <div class="mb-5">
+            <partial name="_SkillChips" model="Model" />
+        </div>
+
+        @* Phones: progress and the main button right here (the sidebar only comes at the end) *@
+        <div class="sp-side-card d-lg-none mb-5" style="margin-top: -1.5rem">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <partial name="_StatusBadge" model="Model.Status" />
+                <partial name="_DeadlineInfo" model="Model" />
+            </div>
+            <div class="mb-3">
+                <partial name="_SkillsProgress" model="Model" />
+            </div>
+            <partial name="_ProjectAction" model="Model" />
+        </div>
+
+        @* ---------- Pledges as cards ---------- *@
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <h2 class="h4 mb-0">Pledges</h2>
+            @if (isOwner && pendingCount > 0)
+            {
+                <span class="badge rounded-pill sp-pledge-pending">@pendingCount waiting for you</span>
+            }
+        </div>
+
+        @if (!visiblePledges.Any())
+        {
+            <div class="sp-empty mb-5">
+                <div class="sp-empty-icon" aria-hidden="true">🙌</div>
+                <p class="mb-1 fw-semibold">No pledges yet</p>
+                <p class="text-muted small mb-0">
+                    @(isOwner ? "Share your project to find students with the skills you need." : "Be the first to back this project with your knowledge.")
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex flex-column gap-3 mb-5">
+                @foreach (var pledge in visiblePledges)
+                {
+                    var statusClass = pledge.Status == PledgeStatus.Pending ? "sp-pledge-card-pending"
+                        : pledge.Status == PledgeStatus.Declined ? "sp-pledge-card-declined"
+                        : "";
+                    <div class="sp-pledge-card @statusClass">
+                        <partial name="_Avatar" model="new UserLinkModel(pledge.UserId, pledge.User?.UserName)" />
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <partial name="_UserLink" model="new UserLinkModel(pledge.UserId, pledge.User?.UserName)" />
+                                <span class="badge rounded-pill text-bg-light border">@pledge.Skill?.Name</span>
+                                <partial name="_PledgeStatusBadge" model="pledge.Status" />
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(pledge.Message))
+                            {
+                                <p class="mb-0 text-muted small">“@pledge.Message”</p>
+                            }
+                            @if (isOwner || pledge.UserId == userId)
+                            {
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    @if (isOwner && pledge.Status != PledgeStatus.Accepted)
+                                    {
+                                        <form asp-controller="Pledges" asp-action="Accept" asp-route-id="@pledge.Id" asp-route-returnUrl="@returnUrl" method="post">
+                                            <button type="submit" class="btn btn-sm btn-primary">✓ Accept</button>
+                                        </form>
+                                    }
+                                    @if (isOwner && pledge.Status == PledgeStatus.Pending)
+                                    {
+                                        <form asp-controller="Pledges" asp-action="Decline" asp-route-id="@pledge.Id" asp-route-returnUrl="@returnUrl" method="post">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary">Decline</button>
+                                        </form>
+                                    }
+                                    @if (pledge.UserId == userId)
+                                    {
+                                        <form asp-controller="Pledges" asp-action="Withdraw" asp-route-id="@pledge.Id" method="post">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Withdraw</button>
+                                        </form>
+                                    }
+                                </div>
+                            }
+                        </div>
+                        <div class="sp-pledge-hours">
+                            <span class="sp-pledge-hours-number">@pledge.Hours</span>
+                            <span class="sp-pledge-hours-label">hours</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        @* ---------- Questions and comments ---------- *@
+        <h2 class="h4 mb-3" id="comments">Questions &amp; comments <span class="text-muted fs-6">(@Model.Comments.Count)</span></h2>
+
+        @if (userId is not null)
+        {
+            <form asp-controller="Comments" asp-action="Create" method="post" class="sp-comment-form mb-4">
+                <input type="hidden" name="ProjectId" value="@Model.Id" />
+                <label for="comment-text" class="form-label visually-hidden">Your comment</label>
+                <textarea id="comment-text" name="Text" class="form-control mb-2" rows="3" maxlength="1000" data-counter
+                          placeholder="Ask a question or leave a comment…" required></textarea>
+                <button type="submit" class="btn btn-primary btn-sm">Post comment</button>
+            </form>
+        }
+        else
+        {
+            <p><a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl">Log in</a> to ask a question.</p>
+        }
+
+        @if (!Model.Comments.Any())
+        {
+            <p class="text-muted small">No questions yet – ask the first one.</p>
+        }
+        else
+        {
+            <div class="d-flex flex-column gap-3 mb-4">
+                @foreach (var comment in Model.Comments.OrderByDescending(c => c.CreatedAt))
+                {
+                    <div class="sp-comment d-flex gap-3">
+                        <partial name="_Avatar" model="new UserLinkModel(comment.UserId, comment.User?.UserName)" />
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                <div class="small">
+                                    <partial name="_UserLink" model="new UserLinkModel(comment.UserId, comment.User?.UserName)" />
+                                    @if (comment.UserId == Model.OwnerId)
+                                    {
+                                        <span class="badge rounded-pill text-bg-primary ms-1">Owner</span>
+                                    }
+                                    <span class="text-muted">· @comment.CreatedAt.ToString("d MMM yyyy HH:mm")</span>
+                                </div>
+                                @if (comment.UserId == userId || isOwner)
+                                {
+                                    <form asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" method="post">
+                                        <button type="submit" class="btn btn-link btn-sm text-muted p-0">Delete</button>
+                                    </form>
+                                }
+                            </div>
+                            <p class="mb-0" style="white-space: pre-line">@comment.Text</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    @* ===================== Right: sticky sidebar ===================== *@
+    <div class="col-lg-4">
+        <aside class="sp-sidebar">
+            @* On phones this card is shown under the description instead *@
+            <div class="sp-side-card mb-3 d-none d-lg-block">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <partial name="_StatusBadge" model="Model.Status" />
+                    <partial name="_DeadlineInfo" model="Model" />
+                </div>
+
+                <div class="d-flex gap-4 mb-3">
+                    <div>
+                        <div class="sp-side-number">@Model.TotalHours()</div>
+                        <div class="sp-side-label">hours pledged</div>
+                    </div>
+                    <div>
+                        <div class="sp-side-number">@acceptedCount</div>
+                        <div class="sp-side-label">@(acceptedCount == 1 ? "backer" : "backers")</div>
+                    </div>
+                    <div>
+                        <div class="sp-side-number">@Model.CoveredSkillCount()/@Model.SkillsNeeded.Count</div>
+                        <div class="sp-side-label">skills covered</div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <partial name="_SkillsProgress" model="Model" />
+                </div>
+
+                @* Main action *@
+                <partial name="_ProjectAction" model="Model" />
+            </div>
+
+            @* Owner card *@
+            <div class="sp-side-card mb-3">
+                <div class="sp-side-label mb-2">Project owner</div>
+                <div class="d-flex align-items-center gap-3">
+                    <partial name="_Avatar" model="new UserLinkModel(Model.OwnerId, Model.Owner?.UserName)" />
+                    <div class="min-w-0">
+                        <partial name="_UserLink" model="new UserLinkModel(Model.OwnerId, Model.Owner?.UserName)" />
+                        @if (!string.IsNullOrEmpty(ownerFacts))
+                        {
+                            <div class="text-muted small">@ownerFacts</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @* Share *@
+            <div class="sp-side-card">
+                <div class="sp-side-label mb-2">Share this project</div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary js-copy-link" data-url="@shareUrl">Copy link</button>
+                    <a href="@whatsAppUrl" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">WhatsApp</a>
+                    <a href="@linkedInUrl" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">LinkedIn</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-outline-secondary mt-4">Back to projects</a>
